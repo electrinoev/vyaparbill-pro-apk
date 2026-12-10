@@ -17,10 +17,19 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y git zip unzip python3-pip autoconf libtool pkg-config zlib1g-dev libncurses-dev libtinfo6 cmake libffi-dev libssl-dev automake
           pip3 install --upgrade buildozer cython==0.29.33 virtualenv
-      - name: Patch Buildozer RC Bug & Build APK
+      - name: Fix Aidl & Build-Tools RC Bug
         run: |
-          SITE_PKGS=$(python3 -c "import site; print(site.getsitepackages()[0])")
-          sed -i 's/38.0.0rc1/33.0.2/g' $SITE_PKGS/buildozer/targets/android.py || true
+          python3 -c "
+          import buildozer.targets.android as a
+          p = a.__file__
+          txt = open(p).read()
+          txt = txt.replace('return max(build_tools_versions)', 'return \"33.0.2\"')
+          txt = txt.replace('build_tools_version = max(build_tools_versions)', 'build_tools_version = \"33.0.2\"')
+          open(p, 'w').write(txt)
+          print('Patched:', p)
+          "
+      - name: Build APK with Buildozer
+        run: |
           yes | buildozer android debug
       - name: Upload APK
         uses: actions/upload-artifact@v4
