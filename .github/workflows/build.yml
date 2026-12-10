@@ -15,7 +15,7 @@ jobs:
       - name: Setup SDK, NDK & Build APK
         run: |
           sudo apt-get update
-          sudo apt-get install -y git zip unzip autoconf libtool pkg-config zlib1g-dev libncurses-dev libtinfo6 cmake libffi-dev libssl-dev automake
+          sudo apt-get install -y git zip unzip autoconf libtool libltdl-dev gettext pkg-config zlib1g-dev libncurses-dev libtinfo6 cmake libffi-dev libssl-dev automake
           pip install --upgrade python-for-android cython==0.29.33
           
           yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --licenses || true
