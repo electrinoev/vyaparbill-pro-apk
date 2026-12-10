@@ -4,6 +4,11 @@
 # See the end of the file for more details and warnings about common mistakes.
 
 [app]
+android.api = 33
+android.minapi = 21
+android.ndk = 25b
+android.build_tools = 33.0.2
+android.accept_sdk_license = True
 
 # (str) Title of your application
 title = VyaparBill Pro
@@ -109,22 +114,16 @@ fullscreen = 0
 #android.features = android.hardware.usb.host
 
 # (int) Target Android API, should be as high as possible.
-#android.api = 33
 
 # (int) Minimum API your APK / AAB will support.
-#android.minapi = 24
 
 # (int) Android SDK version to use
 android.sdk = 33
 
 # (str) Android NDK version to use
-android.ndk = 25b
 
-# (int) Android NDK API to use. This is the minimum API your app will support, it should usually match android.minapi.
-#android.ndk_api = 21
 
 # (str) Android NDK directory (if empty, it will be automatically downloaded.)
-#android.ndk_path =
 
 # (str) Android SDK directory (if empty, it will be automatically downloaded.)
 #android.sdk_path =
@@ -141,7 +140,6 @@ android.ndk = 25b
 # agreements. This is intended for automation only. If set to False,
 # the default, you will be shown the license when first running
 # buildozer.
-# android.accept_sdk_license = False
 
 # (str) Android entry point, default is ok for Kivy-based app
 #android.entrypoint = org.kivy.android.PythonActivity
@@ -213,7 +211,6 @@ android.ndk = 25b
 
 # (bool) Enable AndroidX support. Enable when 'android.gradle_dependencies'
 # contains an 'androidx' package, or any package from Kotlin source.
-# android.enable_androidx requires android.api >= 28
 #android.enable_androidx = True
 
 # (list) add java compile options
@@ -453,10 +450,20 @@ warn_on_root = 1
 #
 #   Warning: Comments cannot be used "inline" - i.e.
 #       [app]
+android.api = 33
+android.minapi = 21
+android.ndk = 25b
+android.build_tools = 33.0.2
+android.accept_sdk_license = True
 #       title = VyaparBill Pro # This is not a comment, it is part of the title.
 #
 #   Warning: Indented text is treated as a multiline string - i.e.
 #       [app]
+android.api = 33
+android.minapi = 21
+android.ndk = 25b
+android.build_tools = 33.0.2
+android.accept_sdk_license = True
 #       title = VyaparBill Pro
 #          package.name = vyaparbill # This is all part of the title.
 #
@@ -464,6 +471,11 @@ warn_on_root = 1
 #
 #   Buildozer supports lists - i.e.
 #       [app]
+android.api = 33
+android.minapi = 21
+android.ndk = 25b
+android.build_tools = 33.0.2
+android.accept_sdk_license = True
 #       source.include_exts = py,png,jpg
 #       #                     ^ This is a list.
 #
@@ -495,4 +507,3 @@ warn_on_root = 1
 #        buildozer --profile demo android debug
 #
 #   Environment variable overrides have priority over profile overrides.
-android.build_tools = 33.0.2
